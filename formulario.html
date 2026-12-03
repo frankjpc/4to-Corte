@@ -5,49 +5,51 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HABITA — Registro de Adquisición de Vivienda</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <!-- Estilos modulares -->
+    <link rel="stylesheet" href="styles/main.css" />
 
     <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans y JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-        rel="stylesheet" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
 
     <!-- Tailwind CSS para utilidades de layout responsivo -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <style>
-
-    </style>
+    <!-- Scripts modulares de la aplicación -->
+    <script defer src="js/data/catalog.js"></script>
+    <script defer src="js/utils/helpers.js"></script>
+    <script defer src="js/modules/toast.js"></script>
+    <script defer src="js/modules/theme.js"></script>
+    <script defer src="js/modules/fileUpload.js"></script>
+    <script defer src="js/modules/financials.js"></script>
+    <script defer src="js/modules/catalogLoader.js"></script>
+    <script defer src="js/modules/receiptModal.js"></script>
+    <script defer src="js/main.js"></script>
 </head>
 
 <body>
     <!-- ========================================================================
-       CABECERA PRINCIPAL
-       ======================================================================== -->
-    <header class="sticky top-0 z-30 border-b"
-        style="background-color: var(--bg-page); border-color: var(--border-subtle);">
+         CABECERA PRINCIPAL
+         ======================================================================== -->
+    <header class="sticky top-0 z-30 border-b habita-header">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <!-- Marca -->
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-display font-bold text-lg shadow-lg"
-                    style="background: linear-gradient(135deg, var(--accent), var(--accent-bright));">
+                <div
+                    class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-display font-bold text-lg shadow-lg brand-logo">
                     H
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="font-display font-bold text-lg tracking-tight">HABITA</span>
-                        <span class="text-[11px] font-mono-num px-2 py-0.5 rounded-full border"
-                            style="border-color: var(--border-subtle); color: var(--accent-bright); background-color: var(--accent-soft);">
-                            v2.6
-                        </span>
+                        <span class="text-[11px] font-mono-num px-2 py-0.5 rounded-full border version-pill"></span>
                     </div>
-                    <p class="text-xs" style="color: var(--text-secondary);">Registro de Adquisición de Vivienda</p>
+                    <p class="text-xs theme-text-secondary">Registro de Adquisición de Vivienda</p>
                 </div>
             </div>
 
-            <!-- Acciones de Cabecera: Autocompletar Demo + Toggle Modo Oscuro/Claro -->
             <div class="flex items-center gap-3">
                 <button type="button" id="btnDemoHeader"
                     class="btn-secondary px-3.5 py-2 text-xs sm:text-sm flex items-center gap-2">
@@ -57,13 +59,12 @@
                     <span>Autocompletar Demo</span>
                 </button>
 
-                <!-- Interruptor CSS Modo Oscuro / Claro -->
                 <label class="toggle-switch gap-2.5" title="Cambiar entre Modo Oscuro y Modo Claro">
-                    <span class="text-xs font-medium hidden sm:inline" id="themeLabel"
-                        style="color: var(--text-secondary);">Oscuro</span>
+                    <span id="themeLabel"
+                        class="text-xs font-medium hidden sm:inline theme-text-secondary">Oscuro</span>
                     <input type="checkbox" id="themeToggle" aria-label="Alternar modo claro y oscuro" />
                     <span class="toggle-track">
-                        <span class="toggle-thumb text-[11px]" id="themeIcon">🌙</span>
+                        <span id="themeIcon" class="toggle-thumb text-[11px]">🌙</span>
                     </span>
                 </label>
             </div>
@@ -71,49 +72,44 @@
     </header>
 
     <!-- ========================================================================
-       CONTENIDO PRINCIPAL: BENTO GRID DE 2 COLUMNAS
-       ======================================================================== -->
+         CONTENIDO PRINCIPAL: BENTO GRID DE 2 COLUMNAS
+         ======================================================================== -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        <!-- Encabezado de página -->
         <div class="mb-6 bento-animate delay-1">
             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Expediente Digital de Compra</h1>
-            <p class="text-sm mt-1" style="color: var(--text-secondary);">
+            <p class="text-sm mt-1 theme-text-secondary">
                 Completa los datos del comprador, especificaciones del inmueble y estructura financiera para generar tu
                 comprobante oficial.
             </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- ====================================================================
-           COLUMNA IZQUIERDA (8 cols): FORMULARIO COMPLETO
-           ==================================================================== -->
+            <!-- COLUMNA IZQUIERDA (8 cols): FORMULARIO COMPLETO -->
             <form id="habitaForm" class="lg:col-span-8 flex flex-col gap-6" novalidate>
 
-                <!-- 1. BUSCADOR DE REFERENCIA (input type="search" + botones rápidos) -->
+                <!-- 1. BUSCADOR DE REFERENCIA -->
                 <section class="bento-card p-5 bento-animate delay-1">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                         <div class="field-group flex-1">
                             <label for="codigoInmueble">
                                 <span>Buscador de Código de Inmueble</span>
-                                <span class="font-mono-num text-[11px]" style="color: var(--text-muted);">Opcional ·
-                                    Autocompleta ficha</span>
+                                <span class="font-mono-num text-[11px] theme-text-muted">Opcional · Autocompleta
+                                    ficha</span>
                             </label>
                             <div class="relative">
                                 <input type="search" id="codigoInmueble" name="codigoInmueble"
                                     class="habita-input pl-10 font-mono-num"
                                     placeholder="Ej. HAB-104, HAB-209, HAB-315..." autocomplete="off" />
-                                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                                    style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2"
-                                    viewBox="0 0 24 24">
+                                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none theme-text-muted"
+                                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
                                 </svg>
                             </div>
                         </div>
 
-                        <!-- Botones rápidos de ejemplo -->
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-xs w-full sm:w-auto" style="color: var(--text-muted);">Ejemplos:</span>
+                            <span class="text-xs w-full sm:w-auto theme-text-muted">Ejemplos:</span>
                             <button type="button" class="quick-ref btn-secondary px-2.5 py-1.5 text-xs font-mono-num"
                                 data-code="HAB-104">HAB-104</button>
                             <button type="button" class="quick-ref btn-secondary px-2.5 py-1.5 text-xs font-mono-num"
@@ -124,71 +120,60 @@
                     </div>
                 </section>
 
-                <!-- 2. FIELDSET 1: DATOS DEL COMPRADOR -->
+                <!-- 2. FIELDSET 01: DATOS DEL COMPRADOR -->
                 <fieldset class="bento-card bento-animate delay-2">
                     <legend>
                         <span
-                            class="w-6 h-6 rounded-md text-xs font-mono-num flex items-center justify-center text-white"
-                            style="background-color: var(--accent);">01</span>
+                            class="w-6 h-6 rounded-md text-xs font-mono-num flex items-center justify-center text-white step-badge">01</span>
                         Datos del Comprador
                     </legend>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
-                        <!-- Nombre completo -->
                         <div class="field-group">
                             <label for="nombreCompleto">
                                 <span>Nombre completo *</span>
-                                <span class="text-[11px]" style="color: var(--text-muted);">Titular</span>
+                                <span class="text-[11px] theme-text-muted">Titular</span>
                             </label>
                             <input type="text" id="nombreCompleto" name="nombreCompleto"
                                 class="habita-input validate-live" placeholder="Ej. Valeria Mendoza Rojas" minlength="3"
                                 required />
                         </div>
 
-                        <!-- Documento de Identidad / Cédula -->
                         <div class="field-group">
                             <label for="documentoId">
                                 <span>Documento de Identidad / Cédula *</span>
-                                <span class="font-mono-num text-[11px]" style="color: var(--text-muted);">V / E /
-                                    J</span>
+                                <span class="font-mono-num text-[11px] theme-text-muted">V / E / J</span>
                             </label>
                             <input type="text" id="documentoId" name="documentoId"
                                 class="habita-input validate-live font-mono-num" placeholder="Ej. V-26.482.190"
                                 pattern="^[VvEeJjPp]-?[0-9.\-]{6,14}$" required />
                         </div>
 
-                        <!-- Correo electrónico -->
                         <div class="field-group">
-                            <label for="correo">
-                                <span>Correo electrónico *</span>
-                            </label>
+                            <label for="correo"><span>Correo electrónico *</span></label>
                             <input type="email" id="correo" name="correo" class="habita-input validate-live"
                                 placeholder="valeria.mendoza@correo.com" required />
                         </div>
 
-                        <!-- Teléfono -->
                         <div class="field-group">
-                            <label for="telefono">
-                                <span>Teléfono de contacto *</span>
-                            </label>
+                            <label for="telefono"><span>Teléfono de contacto *</span></label>
                             <input type="tel" id="telefono" name="telefono"
                                 class="habita-input validate-live font-mono-num" placeholder="+58 412 555 0194"
                                 pattern="^[+0-9\s\-()]{8,20}$" required />
                         </div>
 
-                        <!-- PIN o clave de seguridad del expediente -->
                         <div class="field-group">
                             <label for="pinSeguridad">
                                 <span>PIN / Clave del expediente *</span>
-                                <span class="text-[11px]" style="color: var(--text-muted);">Mín. 4 caracteres</span>
+                                <span class="text-[11px] theme-text-muted">Mín. 4 caracteres</span>
                             </label>
                             <div class="relative">
                                 <input type="password" id="pinSeguridad" name="pinSeguridad"
                                     class="habita-input validate-live pr-11 font-mono-num" placeholder="••••••••"
                                     minlength="4" required />
                                 <button type="button" id="togglePin"
-                                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-xs"
-                                    style="color: var(--text-secondary);" aria-label="Mostrar u ocultar clave">
+                                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-xs theme-text-secondary"
+                                    aria-label="Mostrar u ocultar clave">
                                     <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
                                         viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -200,11 +185,10 @@
                             </div>
                         </div>
 
-                        <!-- URL de perfil profesional o referencia -->
                         <div class="field-group">
                             <label for="enlaceRef">
                                 <span>Enlace de referencia / Perfil</span>
-                                <span class="text-[11px]" style="color: var(--text-muted);">Opcional</span>
+                                <span class="text-[11px] theme-text-muted">Opcional</span>
                             </label>
                             <input type="url" id="enlaceRef" name="enlaceRef" class="habita-input validate-live"
                                 placeholder="https://linkedin.com/in/usuario" />
@@ -212,19 +196,17 @@
                     </div>
                 </fieldset>
 
-                <!-- 3. FIELDSET 2: ESPECIFICACIONES DE LA VIVIENDA -->
+                <!-- 3. FIELDSET 02: ESPECIFICACIONES DE LA VIVIENDA -->
                 <fieldset class="bento-card bento-animate delay-3">
                     <legend>
                         <span
-                            class="w-6 h-6 rounded-md text-xs font-mono-num flex items-center justify-center text-white"
-                            style="background-color: var(--accent);">02</span>
+                            class="w-6 h-6 rounded-md text-xs font-mono-num flex items-center justify-center text-white step-badge">02</span>
                         Especificaciones de la Vivienda
                     </legend>
 
-                    <!-- Tipo de vivienda (Radio cards) -->
+                    <!-- Tipo de vivienda -->
                     <div class="mt-3">
-                        <span class="block text-xs font-semibold mb-2.5" style="color: var(--text-secondary);">Tipo de
-                            Vivienda *</span>
+                        <span class="block text-xs font-semibold mb-2.5 theme-text-secondary">Tipo de Vivienda *</span>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                             <div>
                                 <input type="radio" id="tipoCasa" name="tipoVivienda" value="Casa"
@@ -232,7 +214,7 @@
                                 <label for="tipoCasa" class="choice-card">
                                     <span class="text-xl">🏡</span>
                                     <span class="font-semibold text-sm">Casa</span>
-                                    <span class="text-[11px]" style="color: var(--text-muted);">Unifamiliar</span>
+                                    <span class="text-[11px] theme-text-muted">Unifamiliar</span>
                                 </label>
                             </div>
                             <div>
@@ -241,7 +223,7 @@
                                 <label for="tipoApto" class="choice-card">
                                     <span class="text-xl">🏢</span>
                                     <span class="font-semibold text-sm">Apartamento</span>
-                                    <span class="text-[11px]" style="color: var(--text-muted);">Residencial</span>
+                                    <span class="text-[11px] theme-text-muted">Residencial</span>
                                 </label>
                             </div>
                             <div>
@@ -250,7 +232,7 @@
                                 <label for="tipoTownhouse" class="choice-card">
                                     <span class="text-xl">🏘️</span>
                                     <span class="font-semibold text-sm">Townhouse</span>
-                                    <span class="text-[11px]" style="color: var(--text-muted);">Dúplex privado</span>
+                                    <span class="text-[11px] theme-text-muted">Dúplex privado</span>
                                 </label>
                             </div>
                             <div>
@@ -259,13 +241,13 @@
                                 <label for="tipoPenthouse" class="choice-card">
                                     <span class="text-xl">🌆</span>
                                     <span class="font-semibold text-sm">Penthouse</span>
-                                    <span class="text-[11px]" style="color: var(--text-muted);">Vista panorámica</span>
+                                    <span class="text-[11px] theme-text-muted">Vista panorámica</span>
                                 </label>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Select con optgroup + Datalist -->
+                    <!-- Ubicación, Acabado y Urbanización -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
                         <div class="field-group">
                             <label for="zonaUbicacion"><span>Ubicación / Zona *</span></label>
@@ -320,7 +302,7 @@
                         </div>
                     </div>
 
-                    <!-- Inputs numéricos (Habitaciones, Baños, Estacionamientos, Área m²) -->
+                    <!-- Distribución numérica -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5">
                         <div class="field-group">
                             <label for="habitaciones"><span>Habitaciones</span></label>
@@ -344,26 +326,23 @@
                         </div>
                     </div>
 
-                    <!-- Selector de Color de Acabados + Amenidades (Checkboxes tipo chips) -->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mt-5 pt-5 border-t"
-                        style="border-color: var(--border-subtle);">
+                    <!-- Color de acabados y Amenidades -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mt-5 pt-5 border-t divider-subtle">
                         <div class="md:col-span-4 field-group">
                             <label for="colorAcabado"><span>Color de Fachada / Interiores</span></label>
-                            <div class="flex items-center gap-3 p-2.5 rounded-xl border"
-                                style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+                            <div class="flex items-center gap-3 p-2.5 rounded-xl border surface-input">
                                 <input type="color" id="colorAcabado" name="colorAcabado" class="habita-color"
                                     value="#8b5cf6" />
                                 <div>
-                                    <div class="font-mono-num text-sm font-semibold" id="colorHexDisplay">#8B5CF6</div>
-                                    <div class="text-[11px]" style="color: var(--text-muted);">Paleta personalizada
-                                    </div>
+                                    <div id="colorHexDisplay" class="font-mono-num text-sm font-semibold">#8B5CF6</div>
+                                    <div class="text-[11px] theme-text-muted">Paleta personalizada</div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="md:col-span-8">
-                            <span class="block text-xs font-semibold mb-2.5"
-                                style="color: var(--text-secondary);">Amenidades Incluidas</span>
+                            <span class="block text-xs font-semibold mb-2.5 theme-text-secondary">Amenidades
+                                Incluidas</span>
                             <div class="flex flex-wrap gap-2.5">
                                 <div>
                                     <input type="checkbox" id="amPiscina" name="amenidades" value="Piscina"
@@ -406,27 +385,25 @@
                     </div>
                 </fieldset>
 
-                <!-- 4. FIELDSET 3: FINANCIAMIENTO, FECHAS Y DOCUMENTACIÓN -->
+                <!-- 4. FIELDSET 03: FINANCIAMIENTO, FECHAS Y DOCUMENTACIÓN -->
                 <fieldset class="bento-card bento-animate delay-4">
                     <legend>
                         <span
-                            class="w-6 h-6 rounded-md text-xs font-mono-num flex items-center justify-center text-white"
-                            style="background-color: var(--accent);">03</span>
+                            class="w-6 h-6 rounded-md text-xs font-mono-num flex items-center justify-center text-white step-badge">03</span>
                         Financiamiento, Fechas y Documentación
                     </legend>
 
-                    <!-- Sliders de Precio e Inicial + Output + Meter -->
+                    <!-- Sliders de Precio e Inicial -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-3">
                         <div class="field-group">
                             <label for="precioVivienda">
                                 <span>Precio de la Vivienda (USD)</span>
-                                <output id="outPrecio" for="precioVivienda" class="font-mono-num font-bold text-sm"
-                                    style="color: var(--accent-bright);">$125,000</output>
+                                <output id="outPrecio" for="precioVivienda"
+                                    class="font-mono-num font-bold text-sm theme-text-accent">$125,000</output>
                             </label>
                             <input type="range" id="precioVivienda" name="precioVivienda" class="habita-range"
                                 min="25000" max="500000" step="5000" value="125000" />
-                            <div class="flex justify-between text-[11px] font-mono-num"
-                                style="color: var(--text-muted);">
+                            <div class="flex justify-between text-[11px] font-mono-num theme-text-muted">
                                 <span>$25,000</span>
                                 <span>$500,000</span>
                             </div>
@@ -436,12 +413,11 @@
                             <label for="porcentajeInicial">
                                 <span>Porcentaje de Inicial</span>
                                 <output id="outPorcentaje" for="porcentajeInicial"
-                                    class="font-mono-num font-bold text-sm" style="color: var(--success);">30%</output>
+                                    class="font-mono-num font-bold text-sm theme-text-success">30%</output>
                             </label>
                             <input type="range" id="porcentajeInicial" name="porcentajeInicial" class="habita-range"
                                 min="10" max="100" step="5" value="30" />
-                            <div class="flex justify-between text-[11px] font-mono-num"
-                                style="color: var(--text-muted);">
+                            <div class="flex justify-between text-[11px] font-mono-num theme-text-muted">
                                 <span>10%</span>
                                 <span>100%</span>
                             </div>
@@ -449,43 +425,38 @@
                     </div>
 
                     <!-- Caja de cálculo <output> y <meter> -->
-                    <div class="mt-4 p-4 rounded-xl border grid grid-cols-1 sm:grid-cols-3 gap-4 items-center"
-                        style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+                    <div
+                        class="mt-4 p-4 rounded-xl border grid grid-cols-1 sm:grid-cols-3 gap-4 items-center surface-input">
                         <div>
-                            <span class="text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Inicial
-                                a Pagar</span>
+                            <span class="text-[11px] uppercase tracking-wider theme-text-muted">Inicial a Pagar</span>
                             <output id="outInicialUsd" for="precioVivienda porcentajeInicial"
-                                class="block font-mono-num text-lg font-bold"
-                                style="color: var(--success);">$37,500</output>
+                                class="block font-mono-num text-lg font-bold theme-text-success">$37,500</output>
                         </div>
                         <div>
-                            <span class="text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">Saldo
-                                Restante</span>
+                            <span class="text-[11px] uppercase tracking-wider theme-text-muted">Saldo Restante</span>
                             <output id="outSaldoUsd" for="precioVivienda porcentajeInicial"
                                 class="block font-mono-num text-lg font-bold">$87,500</output>
                         </div>
                         <div>
                             <div class="flex justify-between text-[11px] mb-1">
-                                <span style="color: var(--text-muted);">Solidez de Inicial</span>
-                                <span id="meterLabel" class="font-semibold" style="color: var(--warning);">Media</span>
+                                <span class="theme-text-muted">Solidez de Inicial</span>
+                                <span id="meterLabel" class="font-semibold theme-text-warning">Media</span>
                             </div>
                             <meter id="solidezMeter" class="habita-meter" min="10" max="100" low="25" high="50"
                                 optimum="75" value="30"></meter>
                         </div>
                     </div>
 
-                    <!-- Modalidad de pago (Radio) -->
+                    <!-- Modalidad de pago -->
                     <div class="mt-5">
-                        <span class="block text-xs font-semibold mb-2.5" style="color: var(--text-secondary);">Modalidad
-                            de Pago *</span>
+                        <span class="block text-xs font-semibold mb-2.5 theme-text-secondary">Modalidad de Pago *</span>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <input type="radio" id="pagoContado" name="modalidadPago" value="Contado"
                                     class="choice-card-input" />
                                 <label for="pagoContado" class="choice-card">
                                     <span class="font-semibold text-sm">Contado</span>
-                                    <span class="text-[11px]" style="color: var(--text-muted);">Transferencia /
-                                        Efectivo</span>
+                                    <span class="text-[11px] theme-text-muted">Transferencia / Efectivo</span>
                                 </label>
                             </div>
                             <div>
@@ -493,7 +464,7 @@
                                     class="choice-card-input" checked />
                                 <label for="pagoHipoteca" class="choice-card">
                                     <span class="font-semibold text-sm">Crédito Hipotecario</span>
-                                    <span class="text-[11px]" style="color: var(--text-muted);">Entidad bancaria</span>
+                                    <span class="text-[11px] theme-text-muted">Entidad bancaria</span>
                                 </label>
                             </div>
                             <div>
@@ -501,14 +472,13 @@
                                     class="choice-card-input" />
                                 <label for="pagoDirecto" class="choice-card">
                                     <span class="font-semibold text-sm">Financiamiento Directo</span>
-                                    <span class="text-[11px]" style="color: var(--text-muted);">Cuotas con
-                                        promotora</span>
+                                    <span class="text-[11px] theme-text-muted">Cuotas con promotora</span>
                                 </label>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Fechas: date, time, month -->
+                    <!-- Fechas -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
                         <div class="field-group">
                             <label for="fechaFirma"><span>Fecha estimada de firma *</span></label>
@@ -526,60 +496,56 @@
                         </div>
                     </div>
 
-                    <!-- Carga de recaudos: input type="file" multiple con Drag & Drop -->
+                    <!-- Carga de recaudos (Drag & Drop) -->
                     <div class="field-group mt-5">
                         <label for="recaudosFiles">
                             <span>Carga de Recaudos (Cédula, Constancia de Ingresos)</span>
-                            <span class="text-[11px]" style="color: var(--text-muted);">PDF, JPG, PNG</span>
+                            <span class="text-[11px] theme-text-muted">PDF, JPG, PNG</span>
                         </label>
                         <div id="dropzone" class="dropzone" tabindex="0" role="button"
                             aria-label="Seleccionar o arrastrar archivos">
                             <input type="file" id="recaudosFiles" name="recaudosFiles" multiple
                                 accept=".pdf,.jpg,.jpeg,.png" class="hidden" />
                             <div class="flex flex-col items-center gap-1.5">
-                                <svg class="w-7 h-7" style="color: var(--accent-bright);" fill="none"
-                                    stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <svg class="w-7 h-7 theme-text-accent" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                                 </svg>
-                                <p class="text-sm font-medium">Arrastra tus archivos aquí o <span
-                                        style="color: var(--accent-bright); text-decoration: underline;">explora tu
-                                        equipo</span></p>
-                                <p class="text-xs" style="color: var(--text-muted);">Puedes adjuntar múltiples
-                                    documentos a la vez</p>
+                                <p class="text-sm font-medium">
+                                    Arrastra tus archivos aquí o <span class="theme-text-accent underline">explora tu
+                                        equipo</span>
+                                </p>
+                                <p class="text-xs theme-text-muted">Puedes adjuntar múltiples documentos a la vez</p>
                             </div>
                         </div>
                         <ul id="fileList" class="mt-2 space-y-1.5 text-xs"></ul>
                     </div>
 
-                    <!-- Textarea con contador de caracteres en vivo -->
+                    <!-- Observaciones -->
                     <div class="field-group mt-5">
                         <label for="observaciones">
                             <span>Cláusulas especiales u observaciones</span>
-                            <span class="font-mono-num text-[11px]" id="charCounter" style="color: var(--text-muted);">0
-                                / 300</span>
+                            <span id="charCounter" class="font-mono-num text-[11px] theme-text-muted">0 / 300</span>
                         </label>
                         <textarea id="observaciones" name="observaciones" rows="3" maxlength="300"
                             class="habita-input resize-y"
                             placeholder="Indica solicitudes sobre mobiliario, plazos de entrega o condiciones especiales..."></textarea>
                     </div>
 
-                    <!-- Toggle Switch CSS para Términos y Condiciones (required) -->
+                    <!-- Términos y Condiciones -->
                     <div id="termsBox"
-                        class="mt-5 p-4 rounded-xl border flex items-center justify-between gap-4 transition-colors"
-                        style="background-color: var(--bg-input); border-color: var(--border-subtle);">
+                        class="mt-5 p-4 rounded-xl border flex items-center justify-between gap-4 transition-colors surface-input">
                         <div class="text-xs sm:text-sm">
                             <span class="font-semibold">Declaración y Términos *</span>
-                            <p class="text-xs mt-0.5" style="color: var(--text-secondary);">
+                            <p class="text-xs mt-0.5 theme-text-secondary">
                                 Confirmo que los datos suministrados son verídicos y autorizo la generación del
                                 expediente digital HABITA.
                             </p>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="aceptaTerminos" name="aceptaTerminos" required />
-                            <span class="toggle-track">
-                                <span class="toggle-thumb"></span>
-                            </span>
+                            <span class="toggle-track"><span class="toggle-thumb"></span></span>
                         </label>
                     </div>
 
@@ -593,94 +559,81 @@
                             </svg>
                             <span>Registrar Compra</span>
                         </button>
-                        <button type="reset" id="btnReset" class="btn-secondary py-3.5 px-5 text-sm">
-                            Limpiar Formulario
-                        </button>
+                        <button type="reset" id="btnReset" class="btn-secondary py-3.5 px-5 text-sm">Limpiar
+                            Formulario</button>
                     </div>
                 </fieldset>
             </form>
 
-            <!-- ====================================================================
-           COLUMNA DERECHA (4 cols): PANEL LATERAL STICKY EN VIVO
-           ==================================================================== -->
+            <!-- COLUMNA DERECHA (4 cols): PANEL LATERAL STICKY EN VIVO -->
             <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-5 bento-animate delay-5">
-                <!-- Tarjeta de Progreso (<progress>) -->
                 <div class="bento-card p-5">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider"
-                            style="color: var(--text-secondary);">Progreso del Expediente</span>
-                        <span id="progressPercent" class="font-mono-num text-sm font-bold"
-                            style="color: var(--accent-bright);">0%</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider theme-text-secondary">Progreso del
+                            Expediente</span>
+                        <span id="progressPercent" class="font-mono-num text-sm font-bold theme-text-accent">0%</span>
                     </div>
                     <progress id="formProgress" class="habita-progress" value="0" max="100"></progress>
-                    <p id="progressHint" class="text-xs mt-2" style="color: var(--text-muted);">Completa los campos
-                        obligatorios para habilitar el registro.</p>
+                    <p id="progressHint" class="text-xs mt-2 theme-text-muted">Completa los campos obligatorios para
+                        habilitar el registro.</p>
                 </div>
 
-                <!-- Tarjeta de Resumen en Vivo -->
                 <div class="bento-card p-5">
-                    <div class="flex items-center justify-between pb-3 mb-3 border-b"
-                        style="border-color: var(--border-subtle);">
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b divider-subtle">
                         <h2 class="text-base font-bold">Resumen en Vivo</h2>
-                        <span id="liveCodeBadge" class="font-mono-num text-[11px] px-2 py-0.5 rounded-md"
-                            style="background-color: var(--accent-soft); color: var(--accent-bright);">SIN CÓDIGO</span>
+                        <span id="liveCodeBadge" class="font-mono-num text-[11px] px-2 py-0.5 rounded-md code-badge">SIN
+                            CÓDIGO</span>
                     </div>
 
                     <dl class="space-y-3 text-sm">
                         <div class="flex justify-between gap-2">
-                            <dt style="color: var(--text-secondary);">Comprador</dt>
+                            <dt class="theme-text-secondary">Comprador</dt>
                             <dd id="sumNombre" class="font-semibold text-right truncate max-w-[190px]">—</dd>
                         </div>
                         <div class="flex justify-between gap-2">
-                            <dt style="color: var(--text-secondary);">Inmueble</dt>
+                            <dt class="theme-text-secondary">Inmueble</dt>
                             <dd id="sumTipo" class="font-semibold text-right">Casa</dd>
                         </div>
                         <div class="flex justify-between gap-2">
-                            <dt style="color: var(--text-secondary);">Ubicación</dt>
+                            <dt class="theme-text-secondary">Ubicación</dt>
                             <dd id="sumUbicacion" class="font-medium text-right truncate max-w-[190px]">—</dd>
                         </div>
                         <div class="flex justify-between gap-2">
-                            <dt style="color: var(--text-secondary);">Distribución</dt>
+                            <dt class="theme-text-secondary">Distribución</dt>
                             <dd id="sumDistribucion" class="font-mono-num text-xs font-semibold text-right">3H · 2B · 2E
                                 · 145m²</dd>
                         </div>
                         <div class="flex justify-between items-center gap-2">
-                            <dt style="color: var(--text-secondary);">Color Acabado</dt>
+                            <dt class="theme-text-secondary">Color Acabado</dt>
                             <dd class="flex items-center gap-2">
-                                <span id="sumColorSwatch" class="w-4 h-4 rounded-full border"
-                                    style="background-color: #8b5cf6; border-color: var(--border-hover);"></span>
+                                <span id="sumColorSwatch" class="w-4 h-4 rounded-full border swatch-preview"></span>
                                 <span id="sumColorHex" class="font-mono-num text-xs">#8B5CF6</span>
                             </dd>
                         </div>
                         <div class="flex justify-between gap-2">
-                            <dt style="color: var(--text-secondary);">Modalidad</dt>
+                            <dt class="theme-text-secondary">Modalidad</dt>
                             <dd id="sumPago" class="font-medium text-right">Crédito Hipotecario</dd>
                         </div>
                     </dl>
 
-                    <!-- Calculadora Financiera en Tiempo Real -->
-                    <div class="mt-4 pt-4 border-t space-y-2" style="border-color: var(--border-subtle);">
+                    <div class="mt-4 pt-4 border-t divider-subtle space-y-2">
                         <div class="flex justify-between text-xs">
-                            <span style="color: var(--text-secondary);">Precio Total</span>
+                            <span class="theme-text-secondary">Precio Total</span>
                             <span id="sumPrecio" class="font-mono-num font-semibold">$125,000</span>
                         </div>
                         <div class="flex justify-between text-xs">
-                            <span style="color: var(--text-secondary);">Inicial (<span id="sumPct">30%</span>)</span>
-                            <span id="sumInicial" class="font-mono-num font-semibold"
-                                style="color: var(--success);">$37,500</span>
+                            <span class="theme-text-secondary">Inicial (<span id="sumPct">30%</span>)</span>
+                            <span id="sumInicial" class="font-mono-num font-semibold theme-text-success">$37,500</span>
                         </div>
-                        <div class="flex justify-between text-sm pt-2 border-t"
-                            style="border-color: var(--border-subtle);">
+                        <div class="flex justify-between text-sm pt-2 border-t divider-subtle">
                             <span class="font-semibold">Saldo a Financiar</span>
-                            <span id="sumSaldo" class="font-mono-num font-bold text-base"
-                                style="color: var(--accent-bright);">$87,500</span>
+                            <span id="sumSaldo"
+                                class="font-mono-num font-bold text-base theme-text-accent">$87,500</span>
                         </div>
                     </div>
 
-                    <!-- Amenidades seleccionadas -->
-                    <div class="mt-4 pt-3 border-t" style="border-color: var(--border-subtle);">
-                        <span class="text-[11px] uppercase tracking-wider block mb-2"
-                            style="color: var(--text-muted);">Amenidades</span>
+                    <div class="mt-4 pt-3 border-t divider-subtle">
+                        <span class="text-[11px] uppercase tracking-wider block mb-2 theme-text-muted">Amenidades</span>
                         <div id="sumAmenidades" class="flex flex-wrap gap-1.5 text-[11px]"></div>
                     </div>
                 </div>
@@ -689,23 +642,20 @@
     </main>
 
     <!-- ========================================================================
-       MODAL: COMPROBANTE DIGITAL DE REGISTRO DE COMPRA
-       ======================================================================== -->
+         MODAL: COMPROBANTE DIGITAL DE REGISTRO DE COMPRA
+         ======================================================================== -->
     <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-panel p-6">
-            <div class="flex items-start justify-between gap-4 pb-4 border-b"
-                style="border-color: var(--border-subtle);">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b divider-subtle">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-white"
-                        style="background-color: var(--success);">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-white modal-success-icon">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
                     </div>
                     <div>
                         <h3 id="modalTitle" class="text-lg font-bold">Comprobante Digital de Registro</h3>
-                        <p class="text-xs font-mono-num" id="receiptCode" style="color: var(--accent-bright);">
-                            EXP-HAB-000000</p>
+                        <p id="receiptCode" class="text-xs font-mono-num theme-text-accent">EXP-HAB-000000</p>
                     </div>
                 </div>
                 <button type="button" id="closeModalBtn" class="btn-secondary p-2 rounded-lg"
@@ -718,7 +668,7 @@
 
             <div id="receiptBody" class="py-4 space-y-4 text-sm"></div>
 
-            <div class="pt-4 border-t flex flex-wrap justify-end gap-2.5" style="border-color: var(--border-subtle);">
+            <div class="pt-4 border-t divider-subtle flex flex-wrap justify-end gap-2.5">
                 <button type="button" id="printReceiptBtn" class="btn-secondary px-4 py-2.5 text-xs sm:text-sm">Imprimir
                     / Guardar PDF</button>
                 <button type="button" id="doneReceiptBtn"
@@ -729,14 +679,9 @@
 
     <!-- Toast de notificación -->
     <div id="toast" class="toast-banner" role="status" aria-live="polite">
-        <span id="toastDot" class="w-2.5 h-2.5 rounded-full" style="background-color: var(--accent-bright);"></span>
+        <span id="toastDot" class="w-2.5 h-2.5 rounded-full toast-dot"></span>
         <span id="toastMsg" class="text-xs sm:text-sm font-medium"></span>
     </div>
-
-    <!-- ========================================================================
-       JAVASCRIPT
-       ======================================================================== -->
-    <script src="script.js"></script>
 </body>
 
 </html>

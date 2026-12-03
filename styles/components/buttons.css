@@ -1,0 +1,64 @@
+/* ==========================================================================
+   BOTONES PRINCIPAL (SHIMMER) Y SECUNDARIO
+   ========================================================================== */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+  color: #ffffff;
+  border: none;
+  border-radius: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 24px -8px var(--accent-glow);
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+
+.btn-shimmer:hover::after {
+  left: 140%;
+}
+
+.btn-shimmer:hover {
+  box-shadow: 0 12px 30px -6px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn-shimmer:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-hover);
+  background-color: var(--bg-input);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}

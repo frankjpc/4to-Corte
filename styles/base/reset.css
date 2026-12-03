@@ -1,0 +1,102 @@
+/* ==========================================================================
+   ESTILOS BASE, TIPOGRAFÍA Y CLASES UTILITARIAS DE TEMA
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+legend,
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Cabecera y superficies semánticas */
+.habita-header {
+  background-color: var(--bg-page);
+  border-color: var(--border-subtle);
+}
+
+.brand-logo {
+  background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+}
+
+.version-pill {
+  border-color: var(--border-subtle);
+  color: var(--accent-bright);
+  background-color: var(--accent-soft);
+}
+
+.step-badge {
+  background-color: var(--accent);
+}
+
+.code-badge {
+  background-color: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+.surface-input {
+  background-color: var(--bg-input);
+  border-color: var(--border-subtle);
+}
+
+.surface-accent-soft {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.divider-subtle {
+  border-color: var(--border-subtle);
+}
+
+.swatch-preview {
+  background-color: #8b5cf6;
+  border-color: var(--border-hover);
+}
+
+/* Colores de texto semánticos */
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-text-accent {
+  color: var(--accent-bright);
+}
+
+.theme-text-success {
+  color: var(--success);
+}
+
+.theme-text-warning {
+  color: var(--warning);
+}
+
+.theme-text-danger {
+  color: var(--danger);
+}

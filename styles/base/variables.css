@@ -1,0 +1,48 @@
+/* ==========================================================================
+   VARIABLES CSS Y TEMAS (OSCURO POR DEFECTO / CLARO)
+   ========================================================================== */
+:root {
+  --bg-page: #09090b;
+  --bg-card: #121216;
+  --bg-card-elevated: #18181d;
+  --bg-input: #0e0e12;
+  --border-subtle: #27272a;
+  --border-hover: #3f3f46;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #8b5cf6;
+  --accent-bright: #a855f7;
+  --accent-glow: rgba(139, 92, 246, 0.22);
+  --accent-soft: rgba(139, 92, 246, 0.12);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+  --warning: #f59e0b;
+  --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  --grid-dot: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="light"] {
+  --bg-page: #f4f4f6;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #f9f9fb;
+  --bg-input: #f4f4f7;
+  --border-subtle: #e4e4e7;
+  --border-hover: #d4d4d8;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent: #7c3aed;
+  --accent-bright: #9333ea;
+  --accent-glow: rgba(124, 58, 237, 0.18);
+  --accent-soft: rgba(124, 58, 237, 0.08);
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+  --warning: #d97706;
+  --shadow-card: 0 10px 30px -12px rgba(9, 9, 11, 0.08);
+  --grid-dot: rgba(9, 9, 11, 0.05);
+}
