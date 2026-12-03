@@ -6,9 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HABITA — Registro de Adquisición de Vivienda</title>
 
-    <!-- Estilos modulares -->
-    <link rel="stylesheet" href="styles/main.css" />
-
     <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans y JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,16 +15,713 @@
     <!-- Tailwind CSS para utilidades de layout responsivo -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Scripts modulares de la aplicación -->
-    <script defer src="js/data/catalog.js"></script>
-    <script defer src="js/utils/helpers.js"></script>
-    <script defer src="js/modules/toast.js"></script>
-    <script defer src="js/modules/theme.js"></script>
-    <script defer src="js/modules/fileUpload.js"></script>
-    <script defer src="js/modules/financials.js"></script>
-    <script defer src="js/modules/catalogLoader.js"></script>
-    <script defer src="js/modules/receiptModal.js"></script>
-    <script defer src="js/main.js"></script>
+    <!-- ========================================================================
+         ESTILOS INTERNOS DE LA APLICACIÓN
+         ======================================================================== -->
+    <style>
+        /* ----------------------------------------------------------------------
+           1. VARIABLES CSS Y TEMAS (OSCURO POR DEFECTO / CLARO)
+           ---------------------------------------------------------------------- */
+        :root {
+            --bg-page: #09090b;
+            --bg-card: #121216;
+            --bg-card-elevated: #18181d;
+            --bg-input: #0e0e12;
+            --border-subtle: #27272a;
+            --border-hover: #3f3f46;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent: #8b5cf6;
+            --accent-bright: #a855f7;
+            --accent-glow: rgba(139, 92, 246, 0.22);
+            --accent-soft: rgba(139, 92, 246, 0.12);
+            --success: #10b981;
+            --success-soft: rgba(16, 185, 129, 0.14);
+            --danger: #ef4444;
+            --danger-soft: rgba(239, 68, 68, 0.14);
+            --warning: #f59e0b;
+            --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+            --grid-dot: rgba(255, 255, 255, 0.04);
+        }
+
+        [data-theme="light"] {
+            --bg-page: #f4f4f6;
+            --bg-card: #ffffff;
+            --bg-card-elevated: #f9f9fb;
+            --bg-input: #f4f4f7;
+            --border-subtle: #e4e4e7;
+            --border-hover: #d4d4d8;
+            --text-primary: #09090b;
+            --text-secondary: #52525b;
+            --text-muted: #71717a;
+            --accent: #7c3aed;
+            --accent-bright: #9333ea;
+            --accent-glow: rgba(124, 58, 237, 0.18);
+            --accent-soft: rgba(124, 58, 237, 0.08);
+            --success: #059669;
+            --success-soft: rgba(5, 150, 105, 0.12);
+            --danger: #dc2626;
+            --danger-soft: rgba(220, 38, 38, 0.1);
+            --warning: #d97706;
+            --shadow-card: 0 10px 30px -12px rgba(9, 9, 11, 0.08);
+            --grid-dot: rgba(9, 9, 11, 0.05);
+        }
+
+        /* ----------------------------------------------------------------------
+           2. ESTILOS BASE, TIPOGRAFÍA Y CLASES UTILITARIAS DE TEMA
+           ---------------------------------------------------------------------- */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+            background-size: 24px 24px;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        legend,
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .font-mono-num {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .habita-header {
+            background-color: var(--bg-page);
+            border-color: var(--border-subtle);
+        }
+
+        .brand-logo {
+            background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+        }
+
+        .version-pill {
+            border-color: var(--border-subtle);
+            color: var(--accent-bright);
+            background-color: var(--accent-soft);
+        }
+
+        .step-badge {
+            background-color: var(--accent);
+        }
+
+        .code-badge {
+            background-color: var(--accent-soft);
+            color: var(--accent-bright);
+        }
+
+        .surface-input {
+            background-color: var(--bg-input);
+            border-color: var(--border-subtle);
+        }
+
+        .surface-accent-soft {
+            background-color: var(--accent-soft);
+            border-color: var(--accent);
+        }
+
+        .divider-subtle {
+            border-color: var(--border-subtle);
+        }
+
+        .swatch-preview {
+            background-color: #8b5cf6;
+            border-color: var(--border-hover);
+        }
+
+        .theme-text-secondary { color: var(--text-secondary); }
+        .theme-text-muted { color: var(--text-muted); }
+        .theme-text-accent { color: var(--accent-bright); }
+        .theme-text-success { color: var(--success); }
+        .theme-text-warning { color: var(--warning); }
+        .theme-text-danger { color: var(--danger); }
+
+        /* ----------------------------------------------------------------------
+           3. ANIMACIONES @KEYFRAMES (ENTRADA ESCALONADA Y SHAKE)
+           ---------------------------------------------------------------------- */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bento-animate {
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.06s; }
+        .delay-2 { animation-delay: 0.14s; }
+        .delay-3 { animation-delay: 0.22s; }
+        .delay-4 { animation-delay: 0.30s; }
+        .delay-5 { animation-delay: 0.38s; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        .shake-error {
+            animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+            border-color: var(--danger) !important;
+            box-shadow: 0 0 0 3px var(--danger-soft) !important;
+        }
+
+        /* ----------------------------------------------------------------------
+           4. TARJETAS BENTO, FIELDSETS Y GRUPOS DE CAMPOS
+           ---------------------------------------------------------------------- */
+        .bento-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1.25rem;
+            box-shadow: var(--shadow-card);
+            transition: background-color 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        fieldset.bento-card {
+            margin: 0;
+            padding: 1.5rem;
+        }
+
+        fieldset.bento-card:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent-glow), 0 14px 36px -14px var(--accent-glow);
+        }
+
+        fieldset.bento-card legend {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0 0.5rem;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            transition: color 0.25s ease;
+        }
+
+        fieldset.bento-card:focus-within legend {
+            color: var(--accent-bright);
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .field-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: color 0.2s ease;
+        }
+
+        .field-group:focus-within > label {
+            color: var(--accent-bright);
+        }
+
+        /* ----------------------------------------------------------------------
+           5. CONTROLES DE FORMULARIO, VALIDACIÓN, SLIDERS, SWITCHES Y DROPZONE
+           ---------------------------------------------------------------------- */
+        .habita-input {
+            width: 100%;
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.75rem;
+            padding: 0.72rem 0.95rem;
+            font-size: 0.92rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+        }
+
+        .habita-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .habita-input:hover {
+            border-color: var(--border-hover);
+        }
+
+        .habita-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .habita-input.validate-live:not(:placeholder-shown):valid {
+            border-color: var(--success);
+            box-shadow: 0 0 0 2px var(--success-soft);
+        }
+
+        .habita-input.validate-live:not(:placeholder-shown):invalid {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 2px var(--danger-soft);
+        }
+
+        select.habita-input {
+            cursor: pointer;
+        }
+
+        input[type="color"].habita-color {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 3rem;
+            height: 2.6rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.65rem;
+            background: transparent;
+            cursor: pointer;
+            padding: 0.2rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        input[type="color"].habita-color:hover {
+            transform: scale(1.06);
+            border-color: var(--accent);
+        }
+
+        input[type="color"].habita-color::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+
+        input[type="color"].habita-color::-webkit-color-swatch {
+            border: none;
+            border-radius: 0.45rem;
+        }
+
+        .choice-card-input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+
+        .choice-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 0.95rem;
+            border-radius: 0.9rem;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-input);
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.22s ease,
+                background-color 0.22s ease,
+                box-shadow 0.22s ease;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-hover);
+            box-shadow: 0 8px 20px -10px var(--accent-glow);
+        }
+
+        .choice-card-input:checked + .choice-card {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+            box-shadow: 0 0 0 1px var(--accent), 0 10px 24px -12px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .choice-card-input:focus-visible + .choice-card {
+            outline: 2px solid var(--accent-bright);
+            outline-offset: 2px;
+        }
+
+        .amenity-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 0.9rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-input);
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .amenity-chip:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-hover);
+            color: var(--text-primary);
+        }
+
+        .choice-card-input:checked + .amenity-chip {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+            color: var(--text-primary);
+            box-shadow: 0 6px 16px -8px var(--accent-glow);
+        }
+
+        .choice-card-input:checked + .amenity-chip .chip-check {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .chip-check {
+            width: 1.05rem;
+            height: 1.05rem;
+            border-radius: 0.32rem;
+            border: 1px solid var(--border-hover);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+            transition: all 0.2s ease;
+        }
+
+        input[type="range"].habita-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--border-subtle);
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"].habita-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-bright);
+            border: 3px solid var(--bg-card);
+            box-shadow: 0 0 0 2px var(--accent-glow), 0 4px 10px rgba(0, 0, 0, 0.35);
+            cursor: grab;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+        }
+
+        input[type="range"].habita-range::-webkit-slider-thumb:hover,
+        input[type="range"].habita-range:active::-webkit-slider-thumb {
+            transform: scale(1.22);
+            box-shadow: 0 0 0 6px var(--accent-glow), 0 6px 14px rgba(0, 0, 0, 0.45);
+            cursor: grabbing;
+        }
+
+        input[type="range"].habita-range::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-bright);
+            border: 3px solid var(--bg-card);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+            cursor: grab;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        input[type="range"].habita-range::-moz-range-thumb:hover,
+        input[type="range"].habita-range:active::-moz-range-thumb {
+            transform: scale(1.22);
+            box-shadow: 0 0 0 6px var(--accent-glow);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .toggle-switch input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-track {
+            width: 48px;
+            height: 26px;
+            border-radius: 999px;
+            background-color: var(--border-subtle);
+            border: 1px solid var(--border-hover);
+            position: relative;
+            transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .toggle-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .toggle-switch input:checked + .toggle-track {
+            background-color: var(--accent);
+            border-color: var(--accent-bright);
+        }
+
+        .toggle-switch input:checked + .toggle-track .toggle-thumb {
+            transform: translateX(22px);
+        }
+
+        .toggle-switch input:focus-visible + .toggle-track {
+            outline: 2px solid var(--accent-bright);
+            outline-offset: 2px;
+        }
+
+        progress.habita-progress {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 9px;
+            border-radius: 999px;
+            overflow: hidden;
+            border: none;
+            background-color: var(--border-subtle);
+        }
+
+        progress.habita-progress::-webkit-progress-bar {
+            background-color: var(--border-subtle);
+            border-radius: 999px;
+        }
+
+        progress.habita-progress::-webkit-progress-value {
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            border-radius: 999px;
+            transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        progress.habita-progress::-moz-progress-bar {
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            border-radius: 999px;
+        }
+
+        meter.habita-meter {
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        meter.habita-meter::-webkit-meter-bar {
+            background: var(--border-subtle);
+            border: none;
+            border-radius: 999px;
+        }
+
+        meter.habita-meter::-webkit-meter-optimum-value {
+            background: var(--success);
+            border-radius: 999px;
+        }
+
+        meter.habita-meter::-webkit-meter-suboptimum-value {
+            background: var(--warning);
+            border-radius: 999px;
+        }
+
+        meter.habita-meter::-webkit-meter-even-less-good-value {
+            background: var(--danger);
+            border-radius: 999px;
+        }
+
+        .dropzone {
+            border: 1.5px dashed var(--border-hover);
+            background-color: var(--bg-input);
+            border-radius: 0.9rem;
+            padding: 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .dropzone:hover,
+        .dropzone.drag-over {
+            border-color: var(--accent);
+            background-color: var(--accent-soft);
+            transform: translateY(-1px);
+        }
+
+        /* ----------------------------------------------------------------------
+           6. BOTONES PRINCIPAL (SHIMMER) Y SECUNDARIO
+           ---------------------------------------------------------------------- */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+            color: #ffffff;
+            border: none;
+            border-radius: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 24px -8px var(--accent-glow);
+        }
+
+        .btn-shimmer::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                110deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.35) 50%,
+                transparent 100%
+            );
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+        }
+
+        .btn-shimmer:hover::after {
+            left: 140%;
+        }
+
+        .btn-shimmer:hover {
+            box-shadow: 0 12px 30px -6px var(--accent-glow);
+            transform: translateY(-1px);
+        }
+
+        .btn-shimmer:active {
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card-elevated);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--border-hover);
+            background-color: var(--bg-input);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.97);
+        }
+
+        /* ----------------------------------------------------------------------
+           7. MODAL DE COMPROBANTE DIGITAL Y TOAST DE NOTIFICACIÓN
+           ---------------------------------------------------------------------- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 640px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 1.4rem;
+            box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65);
+            transform: scale(0.93) translateY(12px);
+            opacity: 0;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+        }
+
+        .modal-backdrop.open .modal-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .modal-success-icon {
+            background-color: var(--success);
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 60;
+            background-color: var(--bg-card-elevated);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 0.85rem 1.15rem;
+            border-radius: 0.9rem;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.28s ease, opacity 0.28s ease;
+        }
+
+        .toast-banner.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-dot {
+            background-color: var(--accent-bright);
+        }
+    </style>
 </head>
 
 <body>
@@ -682,6 +1376,588 @@
         <span id="toastDot" class="w-2.5 h-2.5 rounded-full toast-dot"></span>
         <span id="toastMsg" class="text-xs sm:text-sm font-medium"></span>
     </div>
+
+    <!-- ========================================================================
+         JAVASCRIPT INTERNO DE LA APLICACIÓN
+         ======================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ------------------------------------------------------------------
+               1. CATÁLOGO Y DATOS DE DEMOSTRACIÓN
+               ------------------------------------------------------------------ */
+            const DEMO_CATALOG = {
+                'HAB-104': {
+                    tipo: 'Casa',
+                    zona: 'Valencia Norte',
+                    urb: 'El Trigal',
+                    acabado: 'Lujo / Llave en Mano',
+                    hab: 4,
+                    banos: 3.5,
+                    est: 3,
+                    area: 240,
+                    precio: 185000,
+                    pct: 35,
+                    color: '#8b5cf6',
+                    amenidades: ['Piscina', 'Vigilancia 24/7', 'Planta Eléctrica', 'Pozo de Agua']
+                },
+                'HAB-209': {
+                    tipo: 'Apartamento',
+                    zona: 'Naguanagua',
+                    urb: 'Mañongo',
+                    acabado: 'Estándar Listo',
+                    hab: 3,
+                    banos: 2,
+                    est: 2,
+                    area: 112,
+                    precio: 85000,
+                    pct: 25,
+                    color: '#10b981',
+                    amenidades: ['Vigilancia 24/7', 'Planta Eléctrica', 'Pozo de Agua']
+                },
+                'HAB-315': {
+                    tipo: 'Penthouse',
+                    zona: 'Chacao',
+                    urb: 'Altamira',
+                    acabado: 'Smart Home Integral',
+                    hab: 4,
+                    banos: 4,
+                    est: 4,
+                    area: 310,
+                    precio: 360000,
+                    pct: 50,
+                    color: '#3b82f6',
+                    amenidades: ['Piscina', 'Vigilancia 24/7', 'Planta Eléctrica', 'Domótica', 'Terraza']
+                }
+            };
+
+            const DEMO_BUYER = {
+                catalogCode: 'HAB-104',
+                nombreCompleto: 'Valeria Mendoza Rojas',
+                documentoId: 'V-26.482.190',
+                correo: 'valeria.mendoza@habita.ve',
+                telefono: '+58 412 555 0194',
+                pinSeguridad: '2026HAB',
+                enlaceRef: 'https://linkedin.com/in/valeriamendoza',
+                fechaFirma: '2026-12-18',
+                horaVisita: '11:00',
+                mesMudanza: '2027-01',
+                observaciones:
+                    'Solicito revisión previa del sistema de planta eléctrica y entrega de juego adicional de llaves.'
+            };
+
+            const REQUIRED_FIELD_IDS = [
+                'nombreCompleto',
+                'documentoId',
+                'correo',
+                'telefono',
+                'pinSeguridad',
+                'zonaUbicacion',
+                'urbanizacion',
+                'fechaFirma',
+                'horaVisita',
+                'aceptaTerminos'
+            ];
+
+            /* ------------------------------------------------------------------
+               2. UTILIDADES DE FORMATO, CÁLCULO Y SEGURIDAD DOM
+               ------------------------------------------------------------------ */
+            const usdFormatter = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                maximumFractionDigits: 0
+            });
+
+            const HTML_ENTITIES = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            };
+
+            const byId = (id) => document.getElementById(id);
+            const formatUSD = (value) => usdFormatter.format(Number(value) || 0);
+            const escapeHtml = (value) =>
+                String(value ?? '').replace(/[&<>"']/g, (ch) => HTML_ENTITIES[ch]);
+
+            function calculateFinancials(precio, pct) {
+                const cleanPrecio = Number(precio) || 0;
+                const cleanPct = Number(pct) || 0;
+                const inicial = Math.round(cleanPrecio * (cleanPct / 100));
+                const saldo = cleanPrecio - inicial;
+                return { precio: cleanPrecio, pct: cleanPct, inicial, saldo };
+            }
+
+            /* ------------------------------------------------------------------
+               3. NOTIFICACIONES TOAST
+               ------------------------------------------------------------------ */
+            const TOAST_COLORS = {
+                accent: 'var(--accent-bright)',
+                success: 'var(--success)',
+                danger: 'var(--danger)'
+            };
+            let toastTimer = null;
+
+            function showToast(message, type = 'accent') {
+                const toast = byId('toast');
+                const toastMsg = byId('toastMsg');
+                const toastDot = byId('toastDot');
+                if (!toast || !toastMsg || !toastDot) return;
+
+                toastMsg.textContent = message;
+                toastDot.style.backgroundColor = TOAST_COLORS[type] || TOAST_COLORS.accent;
+                toast.classList.add('show');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+            }
+
+            /* ------------------------------------------------------------------
+               4. TEMA VISUAL (MODO OSCURO / MODO CLARO)
+               ------------------------------------------------------------------ */
+            function initTheme() {
+                const themeToggle = byId('themeToggle');
+                const themeLabel = byId('themeLabel');
+                const themeIcon = byId('themeIcon');
+                if (!themeToggle) return;
+
+                themeToggle.addEventListener('change', () => {
+                    const isLight = themeToggle.checked;
+                    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+                    if (themeLabel) themeLabel.textContent = isLight ? 'Claro' : 'Oscuro';
+                    if (themeIcon) themeIcon.textContent = isLight ? '☀️' : '🌙';
+                });
+            }
+
+            /* ------------------------------------------------------------------
+               5. CARGA DE RECAUDOS (DRAG & DROP Y SELECTOR)
+               ------------------------------------------------------------------ */
+            let selectedFiles = [];
+
+            function renderFileList() {
+                const fileList = byId('fileList');
+                if (!fileList) return;
+
+                if (selectedFiles.length === 0) {
+                    fileList.innerHTML = '';
+                    return;
+                }
+
+                fileList.innerHTML = selectedFiles
+                    .map(
+                        (file, idx) => `
+                        <li class="flex items-center justify-between px-3 py-2 rounded-lg border surface-input">
+                            <span class="truncate pr-2 font-mono-num">${escapeHtml(file.name)} <span class="theme-text-muted">(${(file.size / 1024).toFixed(1)} KB)</span></span>
+                            <button type="button" data-idx="${idx}" class="remove-file text-xs font-semibold px-2 py-0.5 rounded theme-text-danger">Quitar</button>
+                        </li>
+                    `
+                    )
+                    .join('');
+
+                fileList.querySelectorAll('.remove-file').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        selectedFiles.splice(Number(btn.dataset.idx), 1);
+                        renderFileList();
+                    });
+                });
+            }
+
+            function addFiles(files) {
+                if (!files || !files.length) return;
+                selectedFiles = [...selectedFiles, ...Array.from(files)];
+                renderFileList();
+            }
+
+            function clearFiles() {
+                selectedFiles = [];
+                const fileInput = byId('recaudosFiles');
+                if (fileInput) fileInput.value = '';
+                renderFileList();
+            }
+
+            function initFileUpload() {
+                const dropzone = byId('dropzone');
+                const fileInput = byId('recaudosFiles');
+                if (!dropzone || !fileInput) return;
+
+                dropzone.addEventListener('click', () => fileInput.click());
+                dropzone.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        fileInput.click();
+                    }
+                });
+
+                fileInput.addEventListener('change', (e) => {
+                    addFiles(e.target.files);
+                    fileInput.value = '';
+                });
+
+                ['dragenter', 'dragover'].forEach((evt) => {
+                    dropzone.addEventListener(evt, (e) => {
+                        e.preventDefault();
+                        dropzone.classList.add('drag-over');
+                    });
+                });
+
+                ['dragleave', 'drop'].forEach((evt) => {
+                    dropzone.addEventListener(evt, (e) => {
+                        e.preventDefault();
+                        dropzone.classList.remove('drag-over');
+                    });
+                });
+
+                dropzone.addEventListener('drop', (e) => {
+                    if (e.dataTransfer.files.length) {
+                        addFiles(e.dataTransfer.files);
+                        showToast(`${e.dataTransfer.files.length} archivo(s) adjuntado(s)`, 'success');
+                    }
+                });
+            }
+
+            /* ------------------------------------------------------------------
+               6. CÁLCULO FINANCIERO, METER, PROGRESO Y RESUMEN EN VIVO
+               ------------------------------------------------------------------ */
+            function updateMeter(pct) {
+                const solidezMeter = byId('solidezMeter');
+                const meterLabel = byId('meterLabel');
+                if (!solidezMeter || !meterLabel) return;
+
+                solidezMeter.value = pct;
+                if (pct < 25) {
+                    meterLabel.textContent = 'Baja';
+                    meterLabel.style.color = 'var(--danger)';
+                } else if (pct < 50) {
+                    meterLabel.textContent = 'Media';
+                    meterLabel.style.color = 'var(--warning)';
+                } else {
+                    meterLabel.textContent = 'Óptima';
+                    meterLabel.style.color = 'var(--success)';
+                }
+            }
+
+            function updateProgress() {
+                const progressEl = byId('formProgress');
+                const progressPercent = byId('progressPercent');
+                const progressHint = byId('progressHint');
+                if (!progressEl || !progressPercent || !progressHint) return;
+
+                let completed = 0;
+                REQUIRED_FIELD_IDS.forEach((id) => {
+                    const el = byId(id);
+                    if (!el) return;
+                    if (el.type === 'checkbox') {
+                        if (el.checked) completed++;
+                    } else if (el.value.trim() !== '' && el.checkValidity()) {
+                        completed++;
+                    }
+                });
+
+                const pct = Math.round((completed / REQUIRED_FIELD_IDS.length) * 100);
+                progressEl.value = pct;
+                progressPercent.textContent = `${pct}%`;
+
+                if (pct === 100) {
+                    progressHint.textContent = '¡Expediente listo! Puedes registrar la compra.';
+                    progressHint.style.color = 'var(--success)';
+                } else {
+                    progressHint.textContent = `${completed} de ${REQUIRED_FIELD_IDS.length} campos obligatorios completados.`;
+                    progressHint.style.color = 'var(--text-muted)';
+                }
+            }
+
+            function updateSummary() {
+                const form = byId('habitaForm');
+                if (!form) return;
+
+                const { precio, pct, inicial, saldo } = calculateFinancials(
+                    byId('precioVivienda').value,
+                    byId('porcentajeInicial').value
+                );
+
+                byId('outPrecio').textContent = formatUSD(precio);
+                byId('outPorcentaje').textContent = `${pct}%`;
+                byId('outInicialUsd').textContent = formatUSD(inicial);
+                byId('outSaldoUsd').textContent = formatUSD(saldo);
+
+                updateMeter(pct);
+
+                const codigo = byId('codigoInmueble').value.trim().toUpperCase();
+                byId('liveCodeBadge').textContent = codigo || 'SIN CÓDIGO';
+
+                const nombre = byId('nombreCompleto').value.trim();
+                byId('sumNombre').textContent = nombre || '—';
+
+                const tipo = form.querySelector('input[name="tipoVivienda"]:checked')?.value || 'Casa';
+                byId('sumTipo').textContent = tipo;
+
+                const zona = byId('zonaUbicacion').value;
+                const urb = byId('urbanizacion').value.trim();
+                byId('sumUbicacion').textContent = [urb, zona].filter(Boolean).join(', ') || '—';
+
+                const h = byId('habitaciones').value || 0;
+                const b = byId('banos').value || 0;
+                const e = byId('estacionamientos').value || 0;
+                const m2 = byId('areaM2').value || 0;
+                byId('sumDistribucion').textContent = `${h}H · ${b}B · ${e}E · ${m2}m²`;
+
+                const hex = byId('colorAcabado').value.toUpperCase();
+                byId('colorHexDisplay').textContent = hex;
+                byId('sumColorSwatch').style.backgroundColor = hex;
+                byId('sumColorHex').textContent = hex;
+
+                const pago = form.querySelector('input[name="modalidadPago"]:checked')?.value || '—';
+                byId('sumPago').textContent = pago;
+
+                byId('sumPrecio').textContent = formatUSD(precio);
+                byId('sumPct').textContent = `${pct}%`;
+                byId('sumInicial').textContent = formatUSD(inicial);
+                byId('sumSaldo').textContent = formatUSD(saldo);
+
+                const amenidades = Array.from(form.querySelectorAll('input[name="amenidades"]:checked')).map(
+                    (el) => el.value
+                );
+                const amContainer = byId('sumAmenidades');
+                if (amenidades.length === 0) {
+                    amContainer.innerHTML = `<span class="theme-text-muted">Ninguna seleccionada</span>`;
+                } else {
+                    amContainer.innerHTML = amenidades
+                        .map((a) => `<span class="px-2 py-0.5 rounded-md border surface-input">${escapeHtml(a)}</span>`)
+                        .join('');
+                }
+
+                updateProgress();
+            }
+
+            /* ------------------------------------------------------------------
+               7. BUSCADOR DE CATÁLOGO Y AUTOCOMPLETADO DEMO
+               ------------------------------------------------------------------ */
+            function applyCatalogCode(code) {
+                const normalized = String(code || '').trim().toUpperCase();
+                const data = DEMO_CATALOG[normalized];
+                if (!data) return false;
+
+                const form = byId('habitaForm');
+                if (!form) return false;
+
+                byId('codigoInmueble').value = normalized;
+                const radio = form.querySelector(`input[name="tipoVivienda"][value="${data.tipo}"]`);
+                if (radio) radio.checked = true;
+
+                byId('zonaUbicacion').value = data.zona;
+                byId('urbanizacion').value = data.urb;
+                byId('nivelAcabado').value = data.acabado;
+                byId('habitaciones').value = data.hab;
+                byId('banos').value = data.banos;
+                byId('estacionamientos').value = data.est;
+                byId('areaM2').value = data.area;
+                byId('precioVivienda').value = data.precio;
+                byId('porcentajeInicial').value = data.pct;
+                byId('colorAcabado').value = data.color;
+
+                form.querySelectorAll('input[name="amenidades"]').forEach((cb) => {
+                    cb.checked = data.amenidades.includes(cb.value);
+                });
+
+                updateSummary();
+                showToast(`Inmueble ${normalized} cargado en el formulario`, 'accent');
+                return true;
+            }
+
+            function fillDemoData() {
+                applyCatalogCode(DEMO_BUYER.catalogCode);
+                byId('nombreCompleto').value = DEMO_BUYER.nombreCompleto;
+                byId('documentoId').value = DEMO_BUYER.documentoId;
+                byId('correo').value = DEMO_BUYER.correo;
+                byId('telefono').value = DEMO_BUYER.telefono;
+                byId('pinSeguridad').value = DEMO_BUYER.pinSeguridad;
+                byId('enlaceRef').value = DEMO_BUYER.enlaceRef;
+                byId('fechaFirma').value = DEMO_BUYER.fechaFirma;
+                byId('horaVisita').value = DEMO_BUYER.horaVisita;
+                byId('mesMudanza').value = DEMO_BUYER.mesMudanza;
+
+                const obsInput = byId('observaciones');
+                obsInput.value = DEMO_BUYER.observaciones;
+                byId('charCounter').textContent = `${obsInput.value.length} / 300`;
+                byId('aceptaTerminos').checked = true;
+
+                updateSummary();
+                showToast('Formulario completado con datos de demostración', 'success');
+            }
+
+            function initCatalogLoader() {
+                document.querySelectorAll('.quick-ref').forEach((btn) => {
+                    btn.addEventListener('click', () => applyCatalogCode(btn.dataset.code));
+                });
+
+                const codigoInput = byId('codigoInmueble');
+                if (codigoInput) {
+                    codigoInput.addEventListener('change', (e) => applyCatalogCode(e.target.value));
+                }
+
+                const btnDemo = byId('btnDemoHeader');
+                if (btnDemo) {
+                    btnDemo.addEventListener('click', fillDemoData);
+                }
+            }
+
+            /* ------------------------------------------------------------------
+               8. VALIDACIÓN DE ENVÍO Y MODAL DE COMPROBANTE DIGITAL
+               ------------------------------------------------------------------ */
+            function buildReceiptHtml(form) {
+                const { precio, pct, inicial, saldo } = calculateFinancials(
+                    byId('precioVivienda').value,
+                    byId('porcentajeInicial').value
+                );
+
+                const amenidades = Array.from(form.querySelectorAll('input[name="amenidades"]:checked')).map(
+                    (c) => c.value
+                );
+                const colorHex = byId('colorAcabado').value.toUpperCase();
+                const tipoVivienda = form.querySelector('input[name="tipoVivienda"]:checked')?.value || '—';
+                const modalidadPago = form.querySelector('input[name="modalidadPago"]:checked')?.value || '—';
+
+                const amenitiesHtml = amenidades.length
+                    ? amenidades
+                        .map((a) => `<span class="px-2 py-0.5 rounded border divider-subtle">${escapeHtml(a)}</span>`)
+                        .join('')
+                    : 'Ninguna';
+
+                return `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl border surface-input">
+                        <div><span class="text-xs block theme-text-muted">Comprador</span><strong>${escapeHtml(byId('nombreCompleto').value)}</strong></div>
+                        <div><span class="text-xs block theme-text-muted">Documento</span><strong class="font-mono-num">${escapeHtml(byId('documentoId').value)}</strong></div>
+                        <div><span class="text-xs block theme-text-muted">Correo</span><span>${escapeHtml(byId('correo').value)}</span></div>
+                        <div><span class="text-xs block theme-text-muted">Teléfono</span><span class="font-mono-num">${escapeHtml(byId('telefono').value)}</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl border surface-input">
+                        <div><span class="text-xs block theme-text-muted">Vivienda</span><strong>${escapeHtml(tipoVivienda)} · ${escapeHtml(byId('nivelAcabado').value)}</strong></div>
+                        <div><span class="text-xs block theme-text-muted">Ubicación</span><span>${escapeHtml(byId('urbanizacion').value)}, ${escapeHtml(byId('zonaUbicacion').value)}</span></div>
+                        <div><span class="text-xs block theme-text-muted">Distribución</span><span class="font-mono-num">${escapeHtml(byId('habitaciones').value)}H · ${escapeHtml(byId('banos').value)}B · ${escapeHtml(byId('estacionamientos').value)}E · ${escapeHtml(byId('areaM2').value)}m²</span></div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-md border swatch-preview" style="background-color: ${escapeHtml(colorHex)};"></span>
+                            <div><span class="text-xs block theme-text-muted">Color Acabado</span><span class="font-mono-num">${escapeHtml(colorHex)}</span></div>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <span class="text-xs block mb-1 theme-text-muted">Amenidades</span>
+                            <div class="flex flex-wrap gap-1.5 text-xs">${amenitiesHtml}</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 p-4 rounded-xl border text-center surface-accent-soft">
+                        <div><span class="text-[11px] block theme-text-secondary">Precio Total</span><strong class="font-mono-num text-sm sm:text-base">${formatUSD(precio)}</strong></div>
+                        <div><span class="text-[11px] block theme-text-secondary">Inicial (${pct}%)</span><strong class="font-mono-num text-sm sm:text-base theme-text-success">${formatUSD(inicial)}</strong></div>
+                        <div><span class="text-[11px] block theme-text-secondary">Saldo</span><strong class="font-mono-num text-sm sm:text-base theme-text-accent">${formatUSD(saldo)}</strong></div>
+                    </div>
+
+                    <div class="text-xs flex flex-wrap justify-between gap-2 theme-text-secondary">
+                        <span>Modalidad: <strong>${escapeHtml(modalidadPago)}</strong></span>
+                        <span>Firma: <strong class="font-mono-num">${escapeHtml(byId('fechaFirma').value)} ${escapeHtml(byId('horaVisita').value)}</strong></span>
+                        <span>Adjuntos: <strong>${selectedFiles.length} archivo(s)</strong></span>
+                    </div>
+                `;
+            }
+
+            function handleInvalidFields(invalidFields) {
+                invalidFields.forEach((field) => {
+                    const target = field.id === 'aceptaTerminos' ? byId('termsBox') : field;
+                    if (!target) return;
+                    target.classList.add('shake-error');
+                    setTimeout(() => target.classList.remove('shake-error'), 500);
+                });
+                invalidFields[0].focus();
+                showToast(`Faltan ${invalidFields.length} campo(s) obligatorio(s) por completar`, 'danger');
+            }
+
+            function initReceiptModal() {
+                const form = byId('habitaForm');
+                const modal = byId('receiptModal');
+                const receiptCode = byId('receiptCode');
+                const receiptBody = byId('receiptBody');
+                if (!form || !modal) return;
+
+                const closeModal = () => modal.classList.remove('open');
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    form.querySelectorAll('.shake-error').forEach((el) => el.classList.remove('shake-error'));
+
+                    const invalidFields = Array.from(form.querySelectorAll(':invalid'));
+                    if (invalidFields.length > 0) {
+                        handleInvalidFields(invalidFields);
+                        return;
+                    }
+
+                    const expId = `EXP-HAB-${Math.floor(100000 + Math.random() * 900000)}`;
+                    receiptCode.textContent = expId;
+                    receiptBody.innerHTML = buildReceiptHtml(form);
+                    modal.classList.add('open');
+                });
+
+                byId('closeModalBtn')?.addEventListener('click', closeModal);
+                byId('doneReceiptBtn')?.addEventListener('click', closeModal);
+                byId('printReceiptBtn')?.addEventListener('click', () => window.print());
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal();
+                });
+            }
+
+            /* ------------------------------------------------------------------
+               9. CONTROLES GENERALES E INICIALIZACIÓN
+               ------------------------------------------------------------------ */
+            function initFormControls() {
+                const form = byId('habitaForm');
+                const obsInput = byId('observaciones');
+                const charCounter = byId('charCounter');
+                const togglePinBtn = byId('togglePin');
+
+                if (togglePinBtn) {
+                    togglePinBtn.addEventListener('click', () => {
+                        const pin = byId('pinSeguridad');
+                        if (pin) pin.type = pin.type === 'password' ? 'text' : 'password';
+                    });
+                }
+
+                if (obsInput && charCounter) {
+                    obsInput.addEventListener('input', () => {
+                        charCounter.textContent = `${obsInput.value.length} / 300`;
+                    });
+                }
+
+                if (form) {
+                    form.addEventListener('reset', () => {
+                        setTimeout(() => {
+                            clearFiles();
+                            if (charCounter) charCounter.textContent = '0 / 300';
+                            updateSummary();
+                            showToast('Formulario restablecido', 'accent');
+                        }, 20);
+                    });
+
+                    form.addEventListener('input', updateSummary);
+                    form.addEventListener('change', updateSummary);
+                }
+            }
+
+            function bootstrap() {
+                initTheme();
+                initFileUpload();
+                initCatalogLoader();
+                initReceiptModal();
+                initFormControls();
+                updateSummary();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bootstrap);
+            } else {
+                bootstrap();
+            }
+        })();
+    </script>
 </body>
 
 </html>
